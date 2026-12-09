@@ -1,11 +1,12 @@
 {
     "name": "node-backend",
     "version": "1.0.0",
-    "description": "Node.js backend for NAOM Jewels",
+    "description": "Node.js backend for EMAY Jewels",
     "main": "src/index.js",
     "scripts": {
         "start": "node src/index.js",
-        "dev": "nodemon src/index.js"
+        "dev": "nodemon src/index.js",
+        "convert-prices-to-inr": "node scripts/convert-prices-to-inr.js"
     },
     "dependencies": {
         "bcryptjs": "^2.4.3",

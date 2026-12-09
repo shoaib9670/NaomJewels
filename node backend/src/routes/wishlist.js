@@ -40,6 +40,7 @@ router.post('/add', requireAuth, async (req, res) => {
         );
         res.json({ message: "Added to wishlist" });
     } catch (e) {
+        if (e instanceof z.ZodError) return res.status(422).json({ detail: 'product_id is required' });
         res.status(500).json({ detail: "Internal Server Error" });
     }
 });

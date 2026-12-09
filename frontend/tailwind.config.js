@@ -7,12 +7,31 @@ module.exports = {
   ],
   theme: {
   	extend: {
+  		fontFamily: {
+  			display: ['var(--font-display)'],
+  			sans: ['var(--font-sans)'],
+  			mono: ['var(--font-mono)']
+  		},
   		borderRadius: {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		colors: {
+  			paper: 'var(--paper)',
+  			linen: 'var(--linen)',
+  			stone: 'var(--stone)',
+  			rule: 'var(--rule)',
+  			ink: 'var(--ink)',
+  			graphite: 'var(--graphite)',
+  			smoke: 'var(--smoke)',
+  			garnet: 'var(--garnet)',
+  			brass: 'var(--brass)',
+  			void: 'var(--void)',
+  			'void-2': 'var(--void-2)',
+  			'rule-dark': 'var(--rule-dark)',
+  			cream: 'var(--cream)',
+  			moss: 'var(--moss)',
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {
