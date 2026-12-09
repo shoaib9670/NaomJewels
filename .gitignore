@@ -90,3 +90,8 @@ backend/.env
 "node backend"/.env
 *.env.local
 *.env.*.local
+
+# Environment files: secrets live in the hosting dashboards, never in git
+.env
+.env.*
+!.env.example
