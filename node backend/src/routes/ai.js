@@ -2,14 +2,15 @@ const express = require('express');
 const { v4: uuidv4 } = require('uuid');
 const { getDb } = require('../config/db');
 const { getOptionalUser } = require('../middleware/auth');
+const { rateLimit } = require('../middleware/rateLimit');
 const { z } = require('zod');
 const OpenAI = require('openai');
 
 const router = express.Router();
 
 const chatSchema = z.object({
-    message: z.string(),
-    session_id: z.string().nullable().optional()
+    message: z.string().trim().min(1).max(1000),
+    session_id: z.string().max(100).nullable().optional()
 });
 
 // Initialize Groq client (OpenAI-compatible, runs open source Llama 3.3 70B)
@@ -20,7 +21,7 @@ function getGroqClient() {
     });
 }
 
-router.post('/chat', getOptionalUser, async (req, res) => {
+router.post('/chat', rateLimit({ windowMs: 60_000, max: 15, message: 'You are sending messages too quickly' }), getOptionalUser, async (req, res) => {
     try {
         const body = chatSchema.parse(req.body);
         const db = getDb();
@@ -32,7 +33,7 @@ router.post('/chat', getOptionalUser, async (req, res) => {
         if (!groqKey) {
             // Fallback if no Groq key configured
             await db.collection('chat_history').insertOne({ session_id, role: "user", content: body.message, timestamp, user_id });
-            const fallback = "I'm the NAOM Jewels assistant! To enable AI responses, please set GROQ_API_KEY in your .env file (get a free key at console.groq.com).";
+            const fallback = "I'm the EMAY Jewels assistant! To enable AI responses, please set GROQ_API_KEY in your .env file (get a free key at console.groq.com).";
             await db.collection('chat_history').insertOne({ session_id, role: "assistant", content: fallback, timestamp, user_id });
             return res.json({ response: fallback, session_id });
         }
@@ -56,9 +57,10 @@ router.post('/chat', getOptionalUser, async (req, res) => {
         const messages = [
             {
                 role: 'system',
-                content: `You are NAOM Jewels' AI shopping assistant. You help customers find the perfect jewelry pieces.
+                content: `You are EMAY Jewels' AI shopping assistant. You help customers find the perfect jewelry pieces.
 Available product categories: Rings, Necklaces, Earrings, Bracelets, Bangles, Anklets, Pendants, Nose Pins.
 Metal types: Gold, Silver, Rose Gold, Platinum.
+All prices are in Indian rupees. Always quote them with the ₹ symbol and Indian digit grouping (for example ₹7,899), never in dollars.
 Some of our products: ${productsContext}
 Be helpful, friendly, and knowledgeable about jewelry. Keep responses concise and engaging. Suggest specific products from the catalog when relevant.`
             },
@@ -86,7 +88,7 @@ Be helpful, friendly, and knowledgeable about jewelry. Keep responses concise an
         res.json({ response, session_id });
     } catch (e) {
         console.error('AI chat error:', e.message);
-        if (e instanceof z.ZodError) return res.status(422).json({ detail: e.errors });
+        if (e instanceof z.ZodError) return res.status(422).json({ detail: 'Message must be 1 to 1000 characters' });
         // Return a graceful fallback
         res.json({ response: "Sorry, I had trouble processing your request. Please try again.", session_id: req.body.session_id || uuidv4() });
     }

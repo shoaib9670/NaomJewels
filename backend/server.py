@@ -31,7 +31,7 @@ JWT_EXPIRATION_HOURS = 24
 security = HTTPBearer(auto_error=False)
 
 # Create the main app
-app = FastAPI(title="NAOM Jewels API")
+app = FastAPI(title="EMAY Jewels API")
 
 # Create router with /api prefix
 api_router = APIRouter(prefix="/api")
@@ -552,7 +552,7 @@ async def seed_data():
 
 @api_router.get("/")
 async def root():
-    return {"message": "Welcome to NAOM Jewels API", "version": "1.0.0"}
+    return {"message": "Welcome to EMAY Jewels API", "version": "1.0.0"}
 
 # Include router
 app.include_router(api_router)

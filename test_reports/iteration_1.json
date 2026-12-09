@@ -1,5 +1,5 @@
 {
-  "summary": "Completed comprehensive testing of NAOM Jewels e-commerce app. Backend APIs are fully functional (42/42 tests passed). Frontend functionality is mostly working with one authentication issue identified.",
+  "summary": "Completed comprehensive testing of EMAY Jewels e-commerce app. Backend APIs are fully functional (42/42 tests passed). Frontend functionality is mostly working with one authentication issue identified.",
   
   "backend_issues": {
     "critical_bugs": [],

@@ -4,7 +4,7 @@ import json
 import time
 from datetime import datetime
 
-class NAOMJewelsAPITester:
+class EMAYJewelsAPITester:
     def __init__(self, base_url="http://localhost:8000/api"):
         self.base_url = base_url
         self.token = None
@@ -136,7 +136,7 @@ class NAOMJewelsAPITester:
         
         # Generate unique test user
         timestamp = int(time.time())
-        test_email = f"test{timestamp}@naomjewels.com"
+        test_email = f"test{timestamp}@emayjewels.com"
         test_password = "TestPassword123!"
         test_name = f"Test User {timestamp}"
         
@@ -320,7 +320,7 @@ class NAOMJewelsAPITester:
 
     def run_all_tests(self):
         """Run all API tests"""
-        print("🚀 Starting NAOM Jewels API Tests")
+        print("🚀 Starting EMAY Jewels API Tests")
         print(f"Testing endpoint: {self.base_url}")
         print("=" * 60)
         
@@ -359,7 +359,7 @@ class NAOMJewelsAPITester:
         return self.tests_passed == self.tests_run
 
 def main():
-    tester = NAOMJewelsAPITester()
+    tester = EMAYJewelsAPITester()
     success = tester.run_all_tests()
     return 0 if success else 1
 
